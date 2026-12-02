@@ -1,6 +1,6 @@
 # Classical Ciphers and Frequency Analysis
 
-This section covers the classical substitution ciphers (`caesar.py`, `affine.py`, `vigenere.py`) and character frequency analysis (`frequency.py`). Every one of these works over the 26-letter English alphabet mapped to integers $0$ through $25$, where $A = 0$ and $Z = 25$.
+This section covers the classical substitution ciphers (`caesar.py`, `affine.py`, `vigenere.py`) and character frequency analysis (`frequency.py`). Every one of these works over the 26 letter English alphabet mapped to integers $0$ through $25$, where $A = 0$ and $Z = 25$.
 
 ## Caesar Cipher (`caesar.py`)
 
@@ -12,7 +12,7 @@ $$
 
 Because there are only 26 possible keys, cracking Caesar is fast. In `CaesarCipher.crack`, I try every rotation from $0$ to $25$ and score how close the decrypted letter counts are to normal English letter frequencies (`ELF_FREQUENCIES`) using sum of squared errors. If the input only has one distinct letter or fewer, frequency scoring doesn't really mean anything, so `crack` returns all 26 shifts instead.
 
-In the CLI (`1. Caesar`), non-letters get stripped and ciphertext is formatted in 5-letter groups.
+In the CLI (`1. Caesar`), nonletters get stripped and ciphertext is formatted in 5 letter groups.
 
 ```python
 from cipher_toolkit import caesar
@@ -21,7 +21,7 @@ from cipher_toolkit import caesar
 ct = caesar.caesar.encrypt("HELLO WORLD", caesar.Config(3))   # "KHOOR ZRUOG"
 pt = caesar.caesar.decrypt(ct, caesar.Config(3))              # "HELLO WORLD"
 
-# Crack a full sentence (short 10-letter strings like "KHOOR ZRUOG" don't have
+# Crack a full sentence (short 10 letter strings like "KHOOR ZRUOG" don't have
 # enough letters for English frequency scoring, so this works best on sentences)
 msg = "WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ DQG WKHQ UXQV DZDB"
 plaintext, cfg = caesar.caesar.crack(msg)[0]
@@ -53,9 +53,9 @@ $$
 
 For decryption to work uniquely, $a$ has to be coprime with $26$, meaning $\gcd(a, 26) = 1$. If $a$ shares a factor with $26$, two different plaintext letters would map to the same ciphertext letter and decryption wouldn't be unique. That leaves 12 valid multipliers $\{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25\}$ and $12 \times 26 = 312$ total keys.
 
-To crack an Affine ciphertext without brute force, you match the most frequent ciphertext letters to the most common English letters ($E, T, A, O$) and solve for $(a, b)$. A naive way to solve a 2-letter system is dividing by $`(x_1 - x_2) \pmod{26}`$, which breaks whenever $`(x_1 - x_2)`$ isn't invertible mod $26$. Instead, `_frequency_attack` takes the top 3 ciphertext letters $`(c_1, c_2, c_3)`$, tries permutations of 3 letters from $[E, T, A, O]$, loops over the 12 valid $a$ values, computes $`b \equiv (c_1 - a x_1) \pmod{26}`$, and keeps $(a, b)$ if it also fits $`x_2 \mapsto c_2`$ and $`x_3 \mapsto c_3`$. If no triple matches, `_brute_force` returns all 312 possible decryptions. One limitation is that if a text is short or happens to have unusual letter frequencies where the top 3 letters aren't from $\{E, T, A, O\}$, the frequency attack can miss or pick a wrong triple.
+To crack an Affine ciphertext without brute force, you match the most frequent ciphertext letters to the most common English letters ($E, T, A, O$) and solve for $(a, b)$. A naive way to solve a 2 letter system is dividing by $`(x_1 - x_2) \pmod{26}`$, which breaks whenever $`(x_1 - x_2)`$ isn't invertible mod $26$. Instead, `_frequency_attack` takes the top 3 ciphertext letters $`(c_1, c_2, c_3)`$, tries permutations of 3 letters from $[E, T, A, O]$, loops over the 12 valid $a$ values, computes $`b \equiv (c_1 - a x_1) \pmod{26}`$, and keeps $(a, b)$ if it also fits $`x_2 \mapsto c_2`$ and $`x_3 \mapsto c_3`$. If no triple matches, `_brute_force` returns all 312 possible decryptions. One limitation is that if a text is short or happens to have unusual letter frequencies where the top 3 letters aren't from $\{E, T, A, O\}$, the frequency attack can miss or pick a wrong triple.
 
-In the CLI (`2. Affine`), it prompts for `a` (default `5`), `b` (default `8`), and your text, and strips non-letters just like Caesar.
+In the CLI (`2. Affine`), it prompts for `a` (default `5`), `b` (default `8`), and your text, and strips nonletters just like Caesar.
 
 ```python
 from cipher_toolkit import affine
@@ -80,7 +80,7 @@ $$
 E(p_i) \equiv (p_i + k_{i \bmod L}) \pmod{26}, \qquad D(c_i) \equiv (c_i - k_{i \bmod L}) \pmod{26}
 $$
 
-That flattens out single-letter frequencies because the same plaintext letter $E$ encrypts to different ciphertext letters depending on where it sits in the block.
+That flattens out single letter frequencies because the same plaintext letter $E$ encrypts to different ciphertext letters depending on where it sits in the block.
 
 Cracking Vigenère takes two steps:
 
@@ -90,11 +90,11 @@ $$
 \text{IC} = \frac{\displaystyle\sum_{c=A}^{Z} n_c (n_c - 1)}{N(N - 1)}
 $$
 
-gives around $0.067$ for English-like columns and around $0.038$ for mixed random shifts. `_identify_key_lengths` tests lengths $1$ through $12$ and picks the smallest length whose average IC crosses $0.06$ (keeping larger multiples as fallbacks). If the text has fewer than 50 letters, columns are too short for IC to be reliable, so `_brute_short` tries short key lengths $1, \cdots, 5$ directly.
+gives around $0.067$ for English like columns and around $0.038$ for mixed random shifts. `_identify_key_lengths` tests lengths $1$ through $12$ and picks the smallest length whose average IC crosses $0.06$ (keeping larger multiples as fallbacks). If the text has fewer than 50 letters, columns are too short for IC to be reliable, so `_brute_short` tries short key lengths $1, \cdots, 5$ directly.
 
 Second, once you know $L$, each column is just its own Caesar cipher. For each column, `_best_shift_for_column` tests all 26 shifts $s$, lines up the shifted English reference distribution against the column's observed letter percentages, and takes the $s$ with the biggest dot product. Putting the shifts together spells out the keyword.
 
-In the CLI (`7. Vigenere`), non-alphabetic characters are left alone and the default key is `LEMON`.
+In the CLI (`7. Vigenere`), nonalphabetic characters are left alone and the default key is `LEMON`.
 
 ```python
 from cipher_toolkit import vigenere
