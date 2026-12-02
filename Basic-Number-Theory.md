@@ -4,22 +4,50 @@ Almost every cipher in the repository leans on modular arithmetic, so I put all 
 
 ## Euclidean Algorithm, Extended GCD, and Diophantine Equations
 
-`gcd(a, b)` computes the greatest common divisor using the Euclidean algorithm: keep replacing `(a, b)` with `(b, a % b)` until `b` hits `0`, and whatever is left in `a` is the gcd. This works because any common divisor of `a` and `b` also divides `a mod b`.
+`gcd(a, b)` computes the greatest common divisor using the Euclidean algorithm: keep replacing $(a, b)$ with $(b, a \bmod b)$ until $b$ hits $0$, and whatever is left in $a$ is $\gcd(a, b)$. This works because any common divisor of $a$ and $b$ also divides $a \bmod b$.
 
-`extended_gcd(a, b)` runs the same division steps while keeping track of the linear combinations `x` and `y` at each step, returning `(g, x, y)` such that `a*x + b*y = g = gcd(a, b)`. That immediately solves two problems we need constantly:
+`extended_gcd(a, b)` runs the same division steps while keeping track of the linear combinations $x$ and $y$ at each step, returning $(g, x, y)$ satisfying Bezout's identity:
 
-1. **Modular inverses (`find_mod_inverse(a, n)`):** We want `x` such that `a*x ≡ 1 (mod n)`. Running `extended_gcd(a % n, n)` gives `g` and `x`. If `g != 1`, `a` and `n` share a factor so no inverse exists (and the function raises `ValueError`). Otherwise `x % n` is the modular inverse in `0 .. n - 1`. (Requires `n >= 2`.)
-2. **Linear Diophantine equations (`diophantine.py`):** To solve `a*x + b*y = c` over the integers, a solution exists only if `g = gcd(a, b)` divides `c`. If it does, scaling `(x, y)` from `extended_gcd` by `c // g` gives a particular solution `(x0, y0)`, and every other integer solution is `(x0 + (b // g)*k, y0 - (a // g)*k)` for any integer `k`. In the CLI (`3. Diophantine`), `encrypt` builds the equation satisfied by a point `"x, y"`, `decrypt` solves for the general solution given `c`, and `crack` parses a full equation string like `"3x + 5y = 29"` and lists small solutions.
+$$
+a x + b y = g = \gcd(a, b)
+$$
+
+That immediately solves two problems we need constantly:
+
+1. **Modular inverses (`find_mod_inverse(a, n)`):** We want $x$ such that $a x \equiv 1 \pmod{n}$. Running `extended_gcd(a % n, n)` gives $g$ and $x$. If $g \neq 1$, $a$ and $n$ share a factor so no inverse exists (and the function raises `ValueError`). Otherwise $x \bmod n$ is the unique inverse in $\{0, \dots, n - 1\}$ (requires $n \ge 2$).
+2. **Linear Diophantine equations (`diophantine.py`):** To solve $a x + b y = c$ over the integers, a solution exists if and only if $g = \gcd(a, b)$ divides $c$. When $g \mid c$, scaling $(x, y)$ from `extended_gcd` by $c / g$ gives a particular solution $`(x_0, y_0)`$, and every other integer solution has the form:
+
+$$
+x = x_0 + \frac{b}{g} k, \qquad y = y_0 - \frac{a}{g} k \qquad (k \in \mathbb{Z})
+$$
+
+In the CLI (`3. Diophantine`), `encrypt` builds the equation satisfied by a point `"x, y"`, `decrypt` solves for the general solution given $c$, and `crack` parses a full equation string like `"3x + 5y = 29"` and lists small solutions.
 
 ## Chinese Remainder Theorem (`solve_crt`)
 
-Given congruences `x ≡ r_i (mod n_i)` where all moduli `n_i >= 2` are pairwise coprime (`gcd(n_i, n_j) == 1`), CRT guarantees a single solution `x` modulo `M = n_1 * n_2 * ... * n_k`. For each term, `solve_crt` computes `M_i = M // n_i`, finds `inv = find_mod_inverse(M_i, n_i)` (which acts as `1` mod `n_i` and `0` mod every other modulus), adds `r_i * M_i * inv`, and reduces mod `M`. It checks up front that the lists are non-empty, equal length, all moduli are `>= 2`, and every pair is coprime.
+Given congruences $`x \equiv r_i \pmod{n_i}`$ where all moduli $`n_i \ge 2`$ are pairwise coprime ($`\gcd(n_i, n_j) = 1`$), CRT guarantees a unique solution $x$ modulo $`M = \prod_{i=1}^k n_i`$. For each term, `solve_crt` computes $`M_i = M / n_i`$, finds the modular inverse $`y_i \equiv M_i^{-1} \pmod{n_i}`$, and builds:
+
+$$
+x \equiv \sum_{i=1}^{k} r_i M_i y_i \pmod{M}
+$$
+
+It checks up front that the lists are non-empty, equal length, all moduli are $\ge 2$, and every pair is coprime.
 
 ## Euler's Totient and Primitive Roots
 
-`phi(n)` counts how many integers from `1` to `n` are coprime with `n`. Instead of checking `gcd(k, n) == 1` one by one, it gets the distinct prime factors from `prime_factors(n)` and multiplies `n` by `(p - 1) / p` for each distinct prime `p`.
+Euler's totient $\varphi(n)$ counts how many integers from $1$ to $n$ are coprime with $n$. Instead of checking $\gcd(k, n) = 1$ one by one, `phi(n)` gets the distinct prime factors from `prime_factors(n)` and evaluates:
 
-An element `a` is a primitive root mod `n` if its powers `a^1, a^2, ..., a^phi(n)` hit every coprime residue mod `n` (meaning its multiplicative order is `phi(n)`). Not every modulus has primitive roots: `Z_n*` is cyclic only when `n` is `1`, `2`, `4`, `p^k`, or `2 * p^k` for an odd prime `p`, which `has_primitive_root(n)` checks first. To test `primitive_root(a, n)` without computing all `phi(n)` powers, `_has_order` checks `gcd(a, n) == 1` and verifies that `a**(phi(n) // q) != 1 (mod n)` for every prime factor `q` of `phi(n)` (with a fast path using `n - 1` whenever `n` is prime). `smallest_primitive_root(n)` and `all_primitive_roots(n)` return the smallest generator or all `phi(phi(n))` generators.
+$$
+\varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right)
+$$
+
+An element $a$ is a primitive root mod $n$ if its powers $`a^1, a^2, \dots, a^{\varphi(n)}`$ hit every coprime residue mod $n$, meaning its multiplicative order is $\varphi(n)$. Not every modulus has primitive roots: $`\mathbb{Z}_n^*`$ is cyclic only when $n \in \{1, 2, 4, p^k, 2p^k\}$ for an odd prime $p$, which `has_primitive_root(n)` checks first. To test `primitive_root(a, n)` without computing all $\varphi(n)$ powers, `_has_order` checks $\gcd(a, n) = 1$ and verifies that:
+
+$$
+a^{\varphi(n) / q} \not\equiv 1 \pmod{n}
+$$
+
+for every prime factor $q$ of $\varphi(n)$ (with a fast path using $n - 1$ whenever $n$ is prime). `smallest_primitive_root(n)` and `all_primitive_roots(n)` return the smallest generator or all $`\varphi(\varphi(n))`$ generators.
 
 All of these are reachable under `0. Math tools` (`1. gcd`, `2. extended_gcd`, `3. find_mod_inverse`, `4. prime_factors`, `8. primitive_root`, `9. solve_crt`).
 
