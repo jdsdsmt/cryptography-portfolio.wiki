@@ -8,13 +8,13 @@ SHA-256 builds its starting 8-word state `H0` from the first 32 fractional bits 
 
 Before hashing, `_padding_suffix` pads the message to a multiple of 64 bytes (512 bits) by appending `0x80`, as many `0x00` bytes as needed to reach $56 \pmod{64}$, and the original bit length as an 8-byte big-endian integer. If the message length mod $64$ is $56$ or higher, those 9 extra delimiter and length bytes don't fit in the current block, so padding spills into a second 64-byte block.
 
-For every 64-byte block, `_fill_schedule` unpacks 16 big-endian 32-bit words $W_0, \cdots, W_{15}$ and extends them to $W_{16}, \cdots, W_{63}$ using:
+For every 64-byte block, `_fill_schedule` unpacks 16 big-endian 32-bit words $`W_0, \cdots, W_{15}`$ and extends them to $`W_{16}, \cdots, W_{63}`$ using:
 
 $$
 W_t = \sigma_1(W_{t-2}) + W_{t-7} + \sigma_0(W_{t-15}) + W_{t-16} \pmod{2^{32}}
 $$
 
-Then `_compress_blocks` initializes working variables $a, \cdots, h$ from the current state and runs 64 rounds combining $K_t$, $W_t$, $\Sigma_0$, $\Sigma_1$, $\text{Ch}(e, f, g)$, and $\text{Maj}(a, b, c)$, masking every value with `0xFFFFFFFF` so Python's ints stay 32-bit unsigned. After the 64 rounds, $a, \cdots, h$ get added back into $h_0, \cdots, h_7 \pmod{2^{32}}$.
+Then `_compress_blocks` initializes working variables $a, \cdots, h$ from the current state and runs 64 rounds combining $`K_t`$, $`W_t`$, $`\Sigma_0`$, $`\Sigma_1`$, $\text{Ch}(e, f, g)$, and $\text{Maj}(a, b, c)$, masking every value with `0xFFFFFFFF` so Python's ints stay 32-bit unsigned. After the 64 rounds, $a, \cdots, h$ get added back into $`h_0, \cdots, h_7 \pmod{2^{32}}`$.
 
 ## Usage and Limitations
 
