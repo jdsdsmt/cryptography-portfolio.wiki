@@ -4,9 +4,9 @@ ElGamal is the discrete-log public-key cipher I implemented to cover the discret
 
 ## How It Works
 
-To generate keys (`generate_keypair(bit_size)`), you pick a `bit_size`-bit prime $p$ using `random_prime`, find a primitive root $g$ mod $p$ using `primitive_root`, pick a random private exponent $x \in \{1, \dots, p - 2\}$, and compute $h \equiv g^x \pmod{p}$. The public key is $(p, g, h)$ and the private key is $x$.
+To generate keys (`generate_keypair(bit_size)`), you pick a `bit_size`-bit prime $p$ using `random_prime`, find a primitive root $g$ mod $p$ using `primitive_root`, pick a random private exponent $x \in \{1, \cdots, p - 2\}$, and compute $h \equiv g^x \pmod{p}$. The public key is $(p, g, h)$ and the private key is $x$.
 
-When encrypting a message $M$, `ElGamal.encrypt` maps it into the group with $m = M \bmod p$, picks a brand new random ephemeral exponent $y \in \{1, \dots, p - 2\}$, and outputs a two-part ciphertext `"c1=...,c2=..."`:
+When encrypting a message $M$, `ElGamal.encrypt` maps it into the group with $m = M \bmod p$, picks a brand new random ephemeral exponent $y \in \{1, \cdots, p - 2\}$, and outputs a two-part ciphertext `"c1=...,c2=..."`:
 
 $$
 c_1 \equiv g^y \pmod{p}, \qquad c_2 \equiv m \cdot h^y \pmod{p}
