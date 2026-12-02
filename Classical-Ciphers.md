@@ -87,7 +87,7 @@ Cracking Vigenère takes two steps:
 First, you need the keyword length $L$. If you split the ciphertext into $L$ columns (taking every $L$-th letter), the true key length puts every letter shifted by the same keyword letter into the same column. That means each column still has normal English letter frequencies, just rotated. Measuring the Index of Coincidence (the probability that two random letters in a column of size $N$ with letter counts $`n_c`$ are the same):
 
 $$
-\text{IC} = \frac{\sum_{c=A}^{Z} n_c (n_c - 1)}{N(N - 1)}
+\text{IC} = \frac{\displaystyle\sum_{c=A}^{Z} n_c (n_c - 1)}{N(N - 1)}
 $$
 
 gives around $0.067$ for English-like columns and around $0.038$ for mixed random shifts. `_identify_key_lengths` tests lengths $1$ through $12$ and picks the smallest length whose average IC crosses $0.06$ (keeping larger multiples as fallbacks). If the text has fewer than 50 letters, columns are too short for IC to be reliable, so `_brute_short` tries short key lengths $1, \cdots, 5$ directly.
