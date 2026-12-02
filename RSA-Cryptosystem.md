@@ -1,6 +1,6 @@
 # RSA Encryption (`rsa.py`)
 
-RSA was our main public-key system in class. Instead of sharing one secret key ahead of time like AES or DES, you publish a public key `(n, e)` that anyone can use to encrypt messages to you, while keeping the private key `(n, d)` secret so only you can decrypt them.
+RSA was our main public key system in class. Instead of sharing one secret key ahead of time like AES or DES, you publish a public key `(n, e)` that anyone can use to encrypt messages to you, while keeping the private key `(n, d)` secret so only you can decrypt them.
 
 ## How Key Generation, Encryption, and Decryption Work
 
@@ -22,9 +22,9 @@ Because Python's `int` handles arbitrary size out of the box and `cryptomath` (`
 
 ## CLI Usage and Limitations
 
-In the CLI (`10. RSA`), you can paste an existing key (`n e d`, `n e` for encrypt, or `n d` for decrypt), or leave the key prompt blank to generate a fresh 16-bit-prime keypair. Plaintexts and ciphertexts are passed as non-negative decimal integer strings strictly smaller than $n$.
+In the CLI (`10. RSA`), you can paste an existing key (`n e d`, `n e` for encrypt, or `n d` for decrypt), or leave the key prompt blank to generate a fresh 16 bit prime keypair. Plaintexts and ciphertexts are passed as nonnegative decimal integer strings strictly smaller than $n$.
 
-This module implements textbook RSA with no randomized padding (like OAEP), so encrypting the same integer under the same $(n, e)$ always produces the same ciphertext, and `can_crack()` is `False`. Also, `generate_keypair` requires `bit_size >= 4` and an odd $e > 1$ smaller than the largest possible $\varphi(n)$ for that bit length (so for tiny 4-bit primes you have to pass a small $e$ like $3$ or $5$ instead of $65537$).
+This module implements textbook RSA with no randomized padding (like OAEP), so encrypting the same integer under the same $(n, e)$ always produces the same ciphertext, and `can_crack()` is `False`. Also, `generate_keypair` requires `bit_size >= 4` and an odd $e > 1$ smaller than the largest possible $\varphi(n)$ for that bit length (so for tiny 4 bit primes you have to pass a small $e$ like $3$ or $5$ instead of $65537$).
 
 ```python
 from cipher_toolkit import rsa
@@ -39,7 +39,7 @@ pt = rsa.rsa.decrypt(ct, priv)     # 2790^2753 mod 3233 -> "65"
 ct2 = rsa.rsa.encrypt("42", pub)   # 42^17 mod 3233 -> "2557"
 pt2 = rsa.rsa.decrypt(ct2, priv)   # "42"
 
-# Larger 128-bit modulus (from 64-bit primes)
+# Larger 128 bit modulus (from 64 bit primes)
 n, e, d = rsa.generate_keypair(64)
 cfg = rsa.RSAConfig.from_keypair(n, e, d)
 c_big = rsa.rsa.encrypt("12345678901234567890", cfg)
