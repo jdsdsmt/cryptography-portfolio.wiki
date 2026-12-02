@@ -1,6 +1,6 @@
 # Basic Number Theory (`cryptomath.py` and `diophantine.py`)
 
-Almost every cipher in the repository leans on modular arithmetic, so I put all the shared number theory helpers into `src/cipher_toolkit/cryptomath.py` instead of calling built-in library shortcuts like `math.gcd` or `pow(a, -1, n)`.
+Almost every cipher in the repository leans on modular arithmetic, so I put all the shared number theory helpers into `src/cipher_toolkit/cryptomath.py` instead of calling builtin library shortcuts like `math.gcd` or `pow(a, -1, n)`.
 
 ## Euclidean Algorithm, Extended GCD, and Diophantine Equations
 
@@ -31,7 +31,7 @@ $$
 x \equiv \sum_{i=1}^{k} r_i M_i y_i \pmod{M}
 $$
 
-It checks up front that the lists are non-empty, equal length, all moduli are $\ge 2$, and every pair is coprime.
+It checks up front that the lists are nonempty, equal length, all moduli are $\ge 2$, and every pair is coprime.
 
 ## Euler's Totient and Primitive Roots
 
