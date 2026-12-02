@@ -4,15 +4,27 @@ For my first chosen topic outside the mandatory modules, I implemented discrete-
 
 ## How the Exchange Works
 
-Diffie-Hellman lets Alice and Bob agree on a shared secret key over a public channel without sending their private keys across the wire. First, `DHParameters(p, g)` (or `generate_parameters(bit_size, safe=...)`) picks a prime `p >= 5` and a primitive root `g` mod `p`. If `safe=True`, it looks for a safe prime `p = 2q + 1` where `q` is also prime, which avoids small prime-order subgroups.
+Diffie-Hellman lets Alice and Bob agree on a shared secret key over a public channel without sending their private keys across the wire. First, `DHParameters(p, g)` (or `generate_parameters(bit_size, safe=...)`) picks a prime $p \ge 5$ and a primitive root $g$ mod $p$. If `safe=True`, it looks for a safe prime $p = 2q + 1$ where $q$ is also prime, which avoids small prime-order subgroups.
 
-Next, `generate_keypair` picks Alice's secret `a` and computes `A = g^a mod p`, and Bob picks `b` and computes `B = g^b mod p`. They swap `A` and `B` publicly, and `compute_shared_secret` calculates `B^a mod p` for Alice and `A^b mod p` for Bob. Both arrive at the exact same number `S = g^(ab) mod p`. Finally, since a raw group element `S` isn't uniformly random across every bit, `derive_key` converts `S` to big-endian bytes and hashes it with our own `sha256_bytes` function to produce `1..32` symmetric key bytes.
+Next, `generate_keypair` picks Alice's secret $a$ and computes $A \equiv g^a \pmod{p}$, and Bob picks $b$ and computes $B \equiv g^b \pmod{p}$. They swap $A$ and $B$ publicly, and `compute_shared_secret` calculates both sides' shared secret:
 
-To make sure invalid or trivial keys aren't accepted, `_validate_private_key` keeps private keys in `[2, p - 2]` excluding `(p - 1) // 2`, and `_validate_peer_public_key` requires received public keys to sit in `[2, p - 2]` (blocking `1` and `p - 1`).
+$$
+S \equiv B^a \equiv (g^b)^a \equiv g^{ab} \equiv (g^a)^b \equiv A^b \pmod{p}
+$$
+
+Finally, since a raw group element $S$ isn't uniformly random across every bit, `derive_key` converts $S$ to big-endian bytes and hashes it with our own `sha256_bytes` function to produce $1..32$ symmetric key bytes.
+
+To make sure invalid or trivial keys aren't accepted, `_validate_private_key` keeps private keys in $[2, p - 2]$ excluding $(p - 1) / 2$, and `_validate_peer_public_key` requires received public keys to sit in $[2, p - 2]$ (blocking $1$ and $p - 1$).
 
 ## Baby-Step Giant-Step Attack (`discrete_log_bsgs`)
 
-Anyone eavesdropping sees `p`, `g`, `A`, and `B`. Recovering `a` from `A = g^a mod p` is the discrete log problem. To show how fast `O(sqrt(p))` attacks break small primes compared to brute force, `discrete_log_bsgs(g, target, p)` splits the exponent as `x = i*m + j` with `m = isqrt(p - 1) + 1`, turning `g^x ≡ target` into `g^j ≡ target * (g^(-m))^i (mod p)`. It stores all `m` baby steps `g^j mod p -> j` in a dictionary, then walks giant steps multiplying `target` by `g^(-m)` until it hits a value in the table and returns `i*m + j`. It is capped at 40-bit `p` so the table doesn't blow up memory.
+Anyone eavesdropping sees $p, g, A, B$. Recovering $a$ from $A \equiv g^a \pmod{p}$ is the discrete log problem. To show how fast $O(\sqrt{p})$ attacks break small primes compared to brute force, `discrete_log_bsgs(g, target, p)` sets $m = \lfloor \sqrt{p - 1} \rfloor + 1$ and writes $x = i m + j$, rewriting $g^x \equiv \text{target} \pmod{p}$ as:
+
+$$
+g^j \equiv \text{target} \cdot (g^{-m})^i \pmod{p} \qquad (0 \le i, j \le m)
+$$
+
+It stores all $m$ baby steps $g^j \bmod p \mapsto j$ in a dictionary, then walks giant steps multiplying `target` by $g^{-m}$ until it hits a value in the table and returns $i m + j$. It is capped at $p$ being 40 bits or less so the table doesn't blow up memory.
 
 In the CLI (`0. Math tools` -> `13. Diffie-Hellman discrete-log key exchange`), you can either auto-generate parameters of any bit size (default `16`) or enter `p g a b` manually.
 
