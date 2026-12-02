@@ -12,7 +12,7 @@ $$
 S \equiv B^a \equiv (g^b)^a \equiv g^{ab} \equiv (g^a)^b \equiv A^b \pmod{p}
 $$
 
-Finally, since a raw group element $S$ isn't uniformly random across every bit, `derive_key` converts $S$ to big-endian bytes and hashes it with our own `sha256_bytes` function to produce $1..32$ symmetric key bytes.
+Finally, since a raw group element $S$ isn't uniformly random across every bit, `derive_key` converts $S$ to big-endian bytes and hashes it with our own `sha256_bytes` function to produce $1, \cdots, 32$ symmetric key bytes.
 
 To make sure invalid or trivial keys aren't accepted, `_validate_private_key` keeps private keys in $[2, p - 2]$ excluding $(p - 1) / 2$, and `_validate_peer_public_key` requires received public keys to sit in $[2, p - 2]$ (blocking $1$ and $p - 1$).
 
