@@ -2,7 +2,7 @@
 
 ## About This Project (`cipher-toolkit`)
 
-For this portfolio I built [`cipher-toolkit`](https://github.com/jdsdsmt/cryptography-portfolio), a Python library and interactive command-line tool that implements the ciphers, attacks, number theory helpers, and hash functions from class. Everything follows a shared `Cipher` interface in `src/cipher_toolkit/ciphers.py` and gets registered in `src/cipher_toolkit/register.py`, so adding a new cipher automatically hooks it into the menu in `src/cipher_toolkit/cli.py`. The math functions that multiple algorithms share live together in `cryptomath.py`, `factoring.py`, and `frequency.py`.
+For this portfolio I built [`cipher-toolkit`](https://github.com/jdsdsmt/cryptography-portfolio), a Python library and interactive command line tool that implements the ciphers, attacks, number theory helpers, and hash functions from class. Everything follows a shared `Cipher` interface in `src/cipher_toolkit/ciphers.py` and gets registered in `src/cipher_toolkit/register.py`, so adding a new cipher automatically hooks it into the menu in `src/cipher_toolkit/cli.py`. The math functions that multiple algorithms share live together in `cryptomath.py`, `factoring.py`, and `frequency.py`.
 
 Looking ahead, the main things I want to add next are Elliptic Curve cryptography (both over prime fields and binary fields), a real padding scheme like OAEP for RSA instead of textbook RSA, and digital signatures.
 
@@ -24,7 +24,7 @@ You can also run the tests straight with Python's `unittest`:
 python -m unittest discover -s tests -v
 ```
 
-When you launch `uv run cipher-toolkit`, you pick either one of the 10 registered ciphers (`1` through `10`) or `0` to open the Math tools menu (`gcd`, `extended_gcd`, `find_mod_inverse`, `prime_factors`, `factor`, `is_prime`, `random_prime`, `primitive_root`, `solve_crt`, `analyze_frequency`, `differential`, `sha256`, and `diffie_hellman`). Leaving most key prompts blank picks a built-in default or generates a keypair for you.
+When you launch `uv run cipher-toolkit`, you pick either one of the 10 registered ciphers (`1` through `10`) or `0` to open the Math tools menu (`gcd`, `extended_gcd`, `find_mod_inverse`, `prime_factors`, `factor`, `is_prime`, `random_prime`, `primitive_root`, `solve_crt`, `analyze_frequency`, `differential`, `sha256`, and `diffie_hellman`). Leaving most key prompts blank picks a builtin default or generates a keypair for you.
 
 ## Portfolio Pages
 
