@@ -6,7 +6,7 @@ In `src/cipher_toolkit/otp.py`, I implemented both ways OTP is done in class.
 
 ## Mod-26 Text Mode
 
-In text mode (`OneTimePad`), the keystream is a string of letters `a` through `z`, where each letter gives a shift $k_i \in \{0, \dots, 25\}$:
+In text mode (`OneTimePad`), the keystream is a string of letters `a` through `z`, where each letter gives a shift $k_i \in \{0, \cdots, 25\}$:
 
 $$
 c_i \equiv (p_i + k_i) \pmod{26}, \qquad p_i \equiv (c_i - k_i) \pmod{26}
