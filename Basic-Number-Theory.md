@@ -14,7 +14,7 @@ $$
 
 That immediately solves two problems we need constantly:
 
-1. **Modular inverses (`find_mod_inverse(a, n)`):** We want $x$ such that $a x \equiv 1 \pmod{n}$. Running `extended_gcd(a % n, n)` gives $g$ and $x$. If $g \neq 1$, $a$ and $n$ share a factor so no inverse exists (and the function raises `ValueError`). Otherwise $x \bmod n$ is the unique inverse in $\{0, \dots, n - 1\}$ (requires $n \ge 2$).
+1. **Modular inverses (`find_mod_inverse(a, n)`):** We want $x$ such that $a x \equiv 1 \pmod{n}$. Running `extended_gcd(a % n, n)` gives $g$ and $x$. If $g \neq 1$, $a$ and $n$ share a factor so no inverse exists (and the function raises `ValueError`). Otherwise $x \bmod n$ is the unique inverse in $\{0, \cdots, n - 1\}$ (requires $n \ge 2$).
 2. **Linear Diophantine equations (`diophantine.py`):** To solve $a x + b y = c$ over the integers, a solution exists if and only if $g = \gcd(a, b)$ divides $c$. When $g \mid c$, scaling $(x, y)$ from `extended_gcd` by $c / g$ gives a particular solution $`(x_0, y_0)`$, and every other integer solution has the form:
 
 $$
@@ -41,7 +41,7 @@ $$
 \varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right)
 $$
 
-An element $a$ is a primitive root mod $n$ if its powers $`a^1, a^2, \dots, a^{\varphi(n)}`$ hit every coprime residue mod $n$, meaning its multiplicative order is $\varphi(n)$. Not every modulus has primitive roots: $`\mathbb{Z}_n^*`$ is cyclic only when $n \in \{1, 2, 4, p^k, 2p^k\}$ for an odd prime $p$, which `has_primitive_root(n)` checks first. To test `primitive_root(a, n)` without computing all $\varphi(n)$ powers, `_has_order` checks $\gcd(a, n) = 1$ and verifies that:
+An element $a$ is a primitive root mod $n$ if its powers $`a^1, a^2, \cdots, a^{\varphi(n)}`$ hit every coprime residue mod $n$, meaning its multiplicative order is $\varphi(n)$. Not every modulus has primitive roots: $`\mathbb{Z}_n^*`$ is cyclic only when $n \in \{1, 2, 4, p^k, 2p^k\}$ for an odd prime $p$, which `has_primitive_root(n)` checks first. To test `primitive_root(a, n)` without computing all $\varphi(n)$ powers, `_has_order` checks $\gcd(a, n) = 1$ and verifies that:
 
 $$
 a^{\varphi(n) / q} \not\equiv 1 \pmod{n}
