@@ -4,7 +4,7 @@ A One-Time Pad is the only cipher that cannot be cracked even if an attacker has
 
 In `src/cipher_toolkit/otp.py`, I implemented both ways OTP is done in class.
 
-## Mod-26 Text Mode
+## Mod 26 Text Mode
 
 In text mode (`OneTimePad`), the keystream is a string of letters `a` through `z`, where each letter gives a shift $`k_i \in \{0, \cdots, 25\}`$:
 
@@ -26,7 +26,7 @@ Unlike text mode, `xor_bits` requires $`\text{len}(\text{keystream}) \ge \text{l
 
 You can generate the bit keystream in two ways:
 - `prbg_bits(length)` pulls bits from Python's `secrets.choice("01")`, which uses the OS cryptographic random generator so seeing earlier bits doesn't help predict later ones.
-- `lfsr_bits(seed, taps, length)` simulates a Linear Feedback Shift Register. Starting from a random `seed` bit string, every clock step outputs the leftmost bit `state[0]`, XORs the bits at the 1-based `taps` positions $`t \in T`$ to compute the feedback bit:
+- `lfsr_bits(seed, taps, length)` simulates a Linear Feedback Shift Register. Starting from a random `seed` bit string, every clock step outputs the leftmost bit `state[0]`, XORs the bits at the 1 based `taps` positions $`t \in T`$ to compute the feedback bit:
 
 $$
 \text{feedback} = \bigoplus_{t \in T} \text{state}[t - 1]
