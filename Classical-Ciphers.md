@@ -90,7 +90,7 @@ $$
 \text{IC} = \frac{\sum_{c=A}^{Z} n_c (n_c - 1)}{N(N - 1)}
 $$
 
-gives around $0.067$ for English-like columns and around $0.038$ for mixed random shifts. `_identify_key_lengths` tests lengths $1$ through $12$ and picks the smallest length whose average IC crosses $0.06$ (keeping larger multiples as fallbacks). If the text has fewer than 50 letters, columns are too short for IC to be reliable, so `_brute_short` tries short key lengths $1..5$ directly.
+gives around $0.067$ for English-like columns and around $0.038$ for mixed random shifts. `_identify_key_lengths` tests lengths $1$ through $12$ and picks the smallest length whose average IC crosses $0.06$ (keeping larger multiples as fallbacks). If the text has fewer than 50 letters, columns are too short for IC to be reliable, so `_brute_short` tries short key lengths $1, \cdots, 5$ directly.
 
 Second, once you know $L$, each column is just its own Caesar cipher. For each column, `_best_shift_for_column` tests all 26 shifts $s$, lines up the shifted English reference distribution against the column's observed letter percentages, and takes the $s$ with the biggest dot product. Putting the shifts together spells out the keyword.
 
