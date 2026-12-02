@@ -1,14 +1,20 @@
 # SHA-256 Hash Function (`sha256.py`)
 
-For my second chosen topic, I implemented SHA-256 (from the FIPS 180-4 specification) from scratch in `src/cipher_toolkit/sha256.py`, without wrapping `hashlib`. A cryptographic hash takes a message of almost any length (up to `2^64 - 1` bits) and maps it to a fixed 256-bit (64-hex-character) digest. You want it to be deterministic, impossible to invert in practice, collision-resistant, and have a strong avalanche effect so changing even 1 bit completely scrambles the output.
+For my second chosen topic, I implemented SHA-256 (from the FIPS 180-4 specification) from scratch in `src/cipher_toolkit/sha256.py`, without wrapping `hashlib`. A cryptographic hash takes a message of almost any length (up to $2^{64} - 1$ bits) and maps it to a fixed 256-bit (64-hex-character) digest. You want it to be deterministic, impossible to invert in practice, collision-resistant, and have a strong avalanche effect so changing even 1 bit completely scrambles the output.
 
 ## Constants, Padding, and Compression
 
-SHA-256 builds its starting 8-word state `H0` from the first 32 fractional bits of `sqrt(p)` for the first 8 primes (`2..19`), and its 64 round constants `K` from the first 32 fractional bits of `cbrt(p)` for the first 64 primes (`2..311`). I used `math.isqrt` for `H0` and wrote an integer binary-search cube root `_icbrt` for `K` because floating-point `pow(n, 1/3)` or `cbrt` can round wrong near cube boundaries (for instance, `math.floor(pow(64, 1/3))` evaluates to `3` instead of `4` in Python).
+SHA-256 builds its starting 8-word state `H0` from the first 32 fractional bits of $\sqrt{p}$ for the first 8 primes ($2..19$), and its 64 round constants `K` from the first 32 fractional bits of $\sqrt[3]{p}$ for the first 64 primes ($2..311$). I used `math.isqrt` for `H0` and wrote an integer binary-search cube root `_icbrt` for `K` because floating-point `pow(n, 1/3)` or `cbrt` can round wrong near cube boundaries (for instance, `math.floor(pow(64, 1/3))` evaluates to $3$ instead of $4$ in Python).
 
-Before hashing, `_padding_suffix` pads the message to a multiple of 64 bytes (512 bits) by appending `0x80`, as many `0x00` bytes as needed to reach `56 mod 64`, and the original bit length as an 8-byte big-endian integer. If the message length mod 64 is 56 or higher, those 9 extra delimiter and length bytes don't fit in the current block, so padding spills into a second 64-byte block.
+Before hashing, `_padding_suffix` pads the message to a multiple of 64 bytes (512 bits) by appending `0x80`, as many `0x00` bytes as needed to reach $56 \pmod{64}$, and the original bit length as an 8-byte big-endian integer. If the message length mod $64$ is $56$ or higher, those 9 extra delimiter and length bytes don't fit in the current block, so padding spills into a second 64-byte block.
 
-For every 64-byte block, `_fill_schedule` unpacks 16 big-endian 32-bit words `W[0..15]` and extends them to `W[16..63]` using `_small_sigma0` and `_small_sigma1`. Then `_compress_blocks` initializes working variables `a..h` from the current state and runs 64 rounds combining `K[t]`, `W[t]`, `_big_sigma0`, `_big_sigma1`, `_ch` (choice), and `_maj` (majority), masking every value with `0xFFFFFFFF` so Python's ints stay 32-bit unsigned. After the 64 rounds, `a..h` get added back into `h0..h7` mod `2^32`.
+For every 64-byte block, `_fill_schedule` unpacks 16 big-endian 32-bit words $W_0 \dots W_{15}$ and extends them to $W_{16} \dots W_{63}$ using:
+
+$$
+W_t = \sigma_1(W_{t-2}) + W_{t-7} + \sigma_0(W_{t-15}) + W_{t-16} \pmod{2^{32}}
+$$
+
+Then `_compress_blocks` initializes working variables $a \dots h$ from the current state and runs 64 rounds combining $K_t$, $W_t$, $\Sigma_0$, $\Sigma_1$, $\text{Ch}(e, f, g)$, and $\text{Maj}(a, b, c)$, masking every value with `0xFFFFFFFF` so Python's ints stay 32-bit unsigned. After the 64 rounds, $a \dots h$ get added back into $h_0 \dots h_7 \pmod{2^{32}}$.
 
 ## Usage and Limitations
 
