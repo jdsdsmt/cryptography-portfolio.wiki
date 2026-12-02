@@ -1,11 +1,5 @@
 # CSC 412 Cryptology Portfolio
 
-## About Me
-
-I was born and raised in Jamestown, North Dakota, with parents who both work as educators in our public schools, so I spent most of my childhood learning about different topics both inside and outside of the classroom. I always had a drive for mathematics. I learned simple algebra in second grade, took Calculus 1 my junior year of high school, helped teach it my senior year while teaching myself Calculus 2, and finished Calculus 3 early in college.
-
-Even though I love math, I also fell in love with STEM and programming. I started coding in middle school and quickly began building projects that helped the people around me. I wrote a program that saved my math teacher days of work with sampling data, a phone app to help my mother organize music for her athletic classes, and a website, API, and database for my economics class to manage stocks. Now I am pursuing a Computer Science degree at South Dakota Mines (SDSMT) because I want to build solutions that actually make people's lives better, while also broadening my weaknesses in classes outside of STEM. Cryptography sits right at the intersection of math and programming for me, which made building this portfolio really fun.
-
 ## About This Project (`cipher-toolkit`)
 
 For this portfolio I built [`cipher-toolkit`](https://github.com/jdsdsmt/cryptography-portfolio), a Python library and interactive command-line tool that implements the ciphers, attacks, number theory helpers, and hash functions from class. Everything follows a shared `Cipher` interface in `src/cipher_toolkit/ciphers.py` and gets registered in `src/cipher_toolkit/register.py`, so adding a new cipher automatically hooks it into the menu in `src/cipher_toolkit/cli.py`. The math functions that multiple algorithms share live together in `cryptomath.py`, `factoring.py`, and `frequency.py`.
