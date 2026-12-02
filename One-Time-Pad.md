@@ -6,7 +6,7 @@ In `src/cipher_toolkit/otp.py`, I implemented both ways OTP is done in class.
 
 ## Mod-26 Text Mode
 
-In text mode (`OneTimePad`), the keystream is a string of letters `a` through `z`, where each letter gives a shift $k_i \in \{0, \cdots, 25\}$:
+In text mode (`OneTimePad`), the keystream is a string of letters `a` through `z`, where each letter gives a shift $`k_i \in \{0, \cdots, 25\}`$:
 
 $$
 c_i \equiv (p_i + k_i) \pmod{26}, \qquad p_i \equiv (c_i - k_i) \pmod{26}
@@ -16,7 +16,7 @@ Non-letters pass through untouched, and `pad_key(pad_len)` builds a random lower
 
 ## Binary XOR Mode (PRBG and LFSR)
 
-When working directly on binary strings ($0$s and $1$s), encryption and decryption are the exact same function (`xor_bits`), because bitwise XOR cancels itself:
+When working directly on binary strings (`0`s and `1`s), encryption and decryption are the exact same function (`xor_bits`), because bitwise XOR cancels itself:
 
 $$
 (m \oplus k) \oplus k = m
