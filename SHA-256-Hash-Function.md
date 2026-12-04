@@ -1,6 +1,6 @@
 # SHA-256 Hash Function (`sha256.py`)
 
-For my second chosen topic, I implemented SHA-256 (from the FIPS 180-4 specification) from scratch in `src/cipher_toolkit/sha256.py`, without wrapping `hashlib`. A cryptographic hash takes a message of almost any length (up to $2^{64} - 1$ bits) and maps it to a fixed 256 bit (64 hex character) digest. You want it to be deterministic, impossible to invert in practice, collision resistant, and have a strong avalanche effect so changing even 1 bit completely scrambles the output.
+For my second chosen topic, I implemented SHA-256 (from the FIPS 180-4 specification) from scratch in `src/cipher_toolkit/sha256.py`, without wrapping `hashlib`. A cryptographic hash takes a message of almost any length (up to $2^{64} - 1$ bits) and maps it to a fixed 256 bit (64 hex character) digest. You want it to be deterministic, impossible to invert in practice, collision resistant, and have a strong propagation effect so changing even 1 bit completely scrambles the output.
 
 ## Constants, Padding, and Compression
 
