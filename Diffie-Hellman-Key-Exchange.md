@@ -18,7 +18,7 @@ To make sure invalid or trivial keys aren't accepted, `_validate_private_key` ke
 
 ## Baby-Step Giant-Step Attack (`discrete_log_bsgs`)
 
-Anyone eavesdropping sees $p, g, A, B$. Recovering $a$ from $A \equiv g^a \pmod{p}$ is the discrete log problem. To show how fast $O(\sqrt{p})$ attacks break small primes compared to brute force, `discrete_log_bsgs(g, target, p)` sets $m = \lfloor \sqrt{p - 1} \rfloor + 1$ and writes $x = i m + j$, rewriting $g^x \equiv \text{target} \pmod{p}$ as:
+Anyone eavesdropping sees $p, g, A, B$. Recovering $a$ from $A \equiv g^a \pmod{p}$ is the discrete log problem. To show how fast $O(\sqrt{p})$ attacks break small primes compared to brute force, `discrete_log_bsgs(g, target, p)` sets $m = \left\lfloor \sqrt{p - 1} \right\rfloor + 1$ and writes $x = i m + j$, rewriting $g^x \equiv \text{target} \pmod{p}$ as:
 
 $$
 g^j \equiv \text{target} \cdot (g^{-m})^i \pmod{p} \qquad (0 \le i, j \le m)
