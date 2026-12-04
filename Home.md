@@ -4,7 +4,7 @@
 
 For this portfolio I built [`cipher-toolkit`](https://github.com/jdsdsmt/cryptography-portfolio), a Python library and interactive command line tool that implements the ciphers, attacks, number theory helpers, and hash functions from class. Everything follows a shared `Cipher` interface in `src/cipher_toolkit/ciphers.py` and gets registered in `src/cipher_toolkit/register.py`, so adding a new cipher automatically hooks it into the menu in `src/cipher_toolkit/cli.py`. The math functions that multiple algorithms share live together in `cryptomath.py`, `factoring.py`, and `frequency.py`.
 
-Looking ahead, the main things I want to add next are Elliptic Curve cryptography (both over prime fields and binary fields), a real padding scheme like OAEP for RSA instead of textbook RSA, and digital signatures.
+Looking ahead, the main things I would want to add next (if I continue the project outside of class), are a real padding scheme like OAEP for RSA instead of textbook RSA, and digital signatures.
 
 ## Running and Testing the Code
 
