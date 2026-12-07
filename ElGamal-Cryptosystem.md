@@ -6,7 +6,7 @@ ElGamal is the discrete log public key cipher I implemented to cover the discret
 
 To generate keys (`generate_keypair(bit_size)`), you pick a `bit_size`-bit prime $p$ using `random_prime`, find a primitive root $g$ mod $p$ using `primitive_root`, pick a random private exponent $x \in \{1, \cdots, p - 2\}$, and compute $h \equiv g^x \pmod{p}$. The public key is $(p, g, h)$ and the private key is $x$.
 
-When encrypting a message $M$, `ElGamal.encrypt` maps it into the group with $m = M \bmod p$, picks a brand new random ephemeral exponent $y \in \{1, \cdots, p - 2\}$, and outputs a two part ciphertext `"c1=...,c2=..."`:
+When encrypting a message $M$, `ElGamal.encrypt` maps it into the group with $m = M \bmod p$, picks a brand new random ephemeral exponent $y \in \{1, \cdots, p - 2\}$, and outputs a two part ciphertext `"(c1, c2)"`:
 
 $$
 c_1 \equiv g^y \pmod{p}, \qquad c_2 \equiv m \cdot h^y \pmod{p}
@@ -30,9 +30,9 @@ from cipher_toolkit import elgamal
 # Small group example (p=23, g=5, x=6 -> h=8)
 # With ephemeral y=8: c1 = 5^8 mod 23 = 16, h^8 = 8^8 mod 23 = 4, c2 = 14*4 mod 23 = 10
 cfg = elgamal.ElGamalConfig(p=23, g=5, h=8, x=6)
-ct = elgamal.elgamal.encrypt("14", cfg)        # outputs "c1=...,c2=..." (changes each call)
+ct = elgamal.elgamal.encrypt("14", cfg)        # outputs "(c1, c2)" (changes each call)
 pt = elgamal.elgamal.decrypt(ct, cfg)          # "14"
-pt_fixed = elgamal.elgamal.decrypt("c1=16,c2=10", cfg)  # "14"
+pt_fixed = elgamal.elgamal.decrypt("(16, 10)", cfg)      # "14"
 
 # Generated 32 bit keypair
 p, g, h, x = elgamal.generate_keypair(32)
