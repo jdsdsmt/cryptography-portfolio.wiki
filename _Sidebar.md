@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Classical Ciphers](Classical-Ciphers)
-- [One-Time Pad](One-Time-Pad)
+- [One-Time Pad & LFSR Attack](One-Time-Pad)
 - [Basic Number Theory](Basic-Number-Theory)
 - [DES & Differential Attack](DES-and-Differential-Cryptanalysis)
 - [AES-128 & GF(2^8)](AES-128-and-Finite-Fields)

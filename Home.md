@@ -15,7 +15,7 @@ git clone https://github.com/jdsdsmt/cryptography-portfolio.git
 cd cryptography-portfolio
 uv sync                  # creates .venv and installs numpy
 uv run cipher-toolkit    # opens the interactive CLI
-uv run tests             # runs all 307 unit and CLI tests
+uv run tests             # runs all 325 unit and CLI tests
 ```
 
 You can also run the tests straight with Python's `unittest`:
@@ -24,12 +24,12 @@ You can also run the tests straight with Python's `unittest`:
 python -m unittest discover -s tests -v
 ```
 
-When you launch `uv run cipher-toolkit`, you pick either one of the 10 registered ciphers (`1` through `10`) or `0` to open the Math tools menu (`gcd`, `extended_gcd`, `find_mod_inverse`, `prime_factors`, `factor`, `is_prime`, `random_prime`, `primitive_root`, `solve_crt`, `analyze_frequency`, `differential`, `sha256`, and `diffie_hellman`). Leaving most key prompts blank picks a builtin default or generates a keypair for you.
+When you launch `uv run cipher-toolkit`, you pick either one of the 10 registered ciphers (`1` through `10`) or `0` to open the Math tools menu (`gcd`, `extended_gcd`, `find_mod_inverse`, `prime_factors`, `factor`, `is_prime`, `random_prime`, `primitive_root`, `solve_crt`, `analyze_frequency`, `differential`, `sha256`, `diffie_hellman`, and `lfsr_attack`). Leaving most key prompts blank picks a builtin default or generates a keypair for you.
 
 ## Portfolio Pages
 
 - [Classical Ciphers](Classical-Ciphers) (`caesar.py`, `affine.py`, `vigenere.py`, `frequency.py`)
-- [One-Time Pad](One-Time-Pad) (`otp.py`)
+- [One-Time Pad and LFSR Attack](One-Time-Pad) (`otp.py`, `lfsr_attack.py`)
 - [Basic Number Theory](Basic-Number-Theory) (`cryptomath.py`, `diophantine.py`)
 - [DES and Differential Cryptanalysis](DES-and-Differential-Cryptanalysis) (`simple_des.py`, `full_des.py`, `differential.py`)
 - [AES-128 and Finite Fields](AES-128-and-Finite-Fields) (`aes.py`)
